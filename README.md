@@ -28,6 +28,12 @@ Enquanto o DevOps foca em agilidade no desenvolvimento e operações, o **DevSec
 ```text
 ├── index.html
 ├── README.md
+├── design
+│   └── banner
+│   └── landing page
+│   └── e-book
+├── .github
+│   └── (página do deploy)
 ├── css/
 │   └── style.css
 ├── img/
@@ -58,8 +64,8 @@ Enquanto o DevOps foca em agilidade no desenvolvimento e operações, o **DevSec
 
 🚧 **Em desenvolvimento** (branch `develop`) — melhorias previstas:
 - [ ] Ajustes de responsividade para telas menores (mobile)
-- [ ] Adição de links diretos para os laboratórios práticos
-- [ ] Destaque visual ativo no menu de navegação
+- [x] Adição de links diretos para os laboratórios práticos
+- [x] Destaque visual ativo no menu de navegação
 
 ---
 
