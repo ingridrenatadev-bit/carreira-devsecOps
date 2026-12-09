@@ -82,7 +82,7 @@ p {
 }
 
 p a {
-    color: #c7e2d9;
+    color: #09b179;
     text-decoration: none;
 }
 
@@ -93,6 +93,13 @@ p a {
     border-left: 4px solid #10b981;
     margin-bottom: 1.5rem;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
 }
 
 .btn {
@@ -112,6 +119,178 @@ p a {
     color: #ffffff;
 }
 
+.btn-secondary {
+  background-color: #5b25d8;
+}
+
+.btn-secondary:hover {
+  background-color: #4c1d95;
+}
+/* Landing Page & Formulário de Captação de Leads */
+.landing-hero {
+  background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+  border: 1px solid #5b25d8;
+  border-radius: 10px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.landing-hero h2 {
+  color: #f8fafc;
+  margin-bottom: 0.75rem;
+}
+
+.landing-benefits {
+  list-style: none;
+  margin: 1rem 0 0 0;
+  text-align: left;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.landing-benefits li::before {
+  content: "✔ ";
+  color: #10b981;
+  font-weight: bold;
+}
+
+.lead-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-group label {
+  font-weight: bold;
+  color: #cbd5e1;
+  font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background-color: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 0.7rem 0.9rem;
+  font-size: 1rem;
+  width: 100%;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #10b981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+}
+
+.form-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+.form-checkbox input {
+  margin-top: 0.25rem;
+  width: auto;
+}
+
+.form-feedback {
+  display: none;
+  padding: 1rem;
+  border-radius: 6px;
+  margin-top: 1rem;
+  font-weight: bold;
+}
+
+.form-feedback.success {
+  display: block;
+  background-color: rgba(16, 185, 129, 0.15);
+  border: 1px solid #10b981;
+  color: #6ee7b7;
+}
+
+.form-feedback.error {
+  display: block;
+  background-color: rgba(239, 68, 68, 0.15);
+  border: 1px solid #ef4444;
+  color: #fca5a5;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+/*Banner clicável ao landing page*/
+.banner-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  text-align:justify ;
+}
+
+.banner-link img {
+  width: 600%;
+  max-width: 900px;
+  height: auto;
+  border-radius: 10px;
+  transition: transform 0.3s ease;
+}
+.banner-link:hover img {
+  transform: scale(1.05);
+}
+/* Tamanho controlado para as imagens da Landing Page */
+.landing-hero img {
+  display: block;
+  width: 100%;
+  max-width: 650px;
+  max-height: 240px;
+  object-fit: cover;
+  margin: 0 auto 1.25rem auto;
+  border-radius: 8px;
+}
+
+.landing-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.landing-media-card img {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  height: 160px;
+  object-fit: contain; /* mostra a capa inteira do livro sem cortar */
+  margin: 0 auto 0.75rem auto;
+  border-radius: 6px;
+}
+
+@media (max-width: 768px) {
+  .landing-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-banner {
+    max-height: 180px;
+  }
+}
+
 footer {
     background-color: #1e293b;
     text-align: center;
@@ -119,4 +298,57 @@ footer {
     color: #94a3b8;
     font-size: 0.9rem;
     border-top: 1px solid #334155;
+}
+
+/* Responsividade Mobile */
+@media (max-width: 768px) {
+  #header-principle {
+    padding: 1.2rem 1rem;
+  }
+
+  #header-principle h1 {
+    font-size: 1.25rem;
+  }
+
+  nav {
+    gap: 0.75rem;
+  }
+
+  main {
+    width: 92%;
+    margin: 1.5rem auto;
+  }
+
+  h2 {
+    font-size: 1.45rem;
+  }
+
+  .card-ability,
+  .landing-hero {
+    padding: 1.15rem;
+  }
+}
+
+@media (max-width: 480px) {
+  nav {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  nav a {
+    width: 100%;
+    max-width: 240px;
+    text-align: center;
+  }
+
+  .cta-group {
+    flex-direction: column;
+  }
+
+  .btn {
+    display: block;
+    text-align: center;
+    width: 100%;
+  }
 }
