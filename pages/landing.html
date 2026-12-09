@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Baixe gratuitamente o E-book Guia Engenheiro DevSecOps e tire suas dúvidas sobre a carreira com nossa equipe.">
+  <title>Guia &amp; Contato | Viva sua Profissão</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header id="header-principle">
+    <h1>Guia de Carreira: Como se tornar um Engenheiro DevSecOps</h1>
+    <nav>
+      <a href="../index.html">Início</a>
+      <a href="habilidades.html">Habilidades</a>
+      <a href="materiais.html">Materiais</a>
+      <a href="landing.html" class="active">Guia &amp; Contato</a>
+      <a href="sobre.html">Sobre</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="landing-hero">
+      <h2>Receba o E-book: Guia Prático Engenheiro DevSecOps</h2>
+      <p>Material completo para estudantes, iniciantes e técnicos em Informática, Redes e Telecomunicações darem os primeiros passos na área de segurança integrada.</p>
+      <ul class="landing-benefits">
+        <li>Fundamentos de DevSecOps, SAST, SCA e DAST explicados na prática</li>
+        <li>Trilha ordenada de Hard Skills, Linux, Cloud e Soft Skills</li>
+        <li>Lista de laboratórios gratuitos (OWASP Juice Shop, DVWA, TryHackMe)</li>
+        <li>Certificações reconhecidas e repositórios essenciais do GitHub</li>
+      </ul>
+    </section>
+
+    <section class="card-ability">
+      <h3>Preencha para liberar o download ou enviar sua dúvida</h3>
+      <form id="lead-form" class="lead-form" novalidate>
+        <div class="form-group">
+          <label for="nome">Nome completo *</label>
+          <input type="text" id="nome" name="nome" placeholder="Ex.: Ana Clara Souza" required minlength="3">
+        </div>
+
+        <div class="form-group">
+          <label for="email">E-mail *</label>
+          <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="perfil">Momento atual na tecnologia *</label>
+          <select id="perfil" name="perfil" required>
+            <option value="">Selecione uma opção...</option>
+            <option value="estudante">Estudante (Ensino Médio / Técnico / Graduação)</option>
+            <option value="transicao">Em transição de carreira</option>
+            <option value="dev-ops">Já atuo em Desenvolvimento ou Infraestrutura</option>
+            <option value="curioso">Apenas explorando a profissão</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="duvida">Dúvida ou comentário (opcional)</label>
+          <textarea id="duvida" name="duvida" rows="3" placeholder="Escreva aqui se quiser tirar alguma dúvida sobre a carreira DevSecOps..."></textarea>
+        </div>
+
+        <div class="form-checkbox">
+          <input type="checkbox" id="consentimento" name="consentimento" required>
+          <label for="consentimento">Concordo em compartilhar meus dados apenas para receber o material educativo do projeto Viva sua Profissão.</label>
+        </div>
+
+        <button type="submit" class="btn">Liberar E-book &amp; Enviar</button>
+      </form>
+
+      <div id="form-feedback" class="form-feedback" role="alert"></div>
+
+      <div id="download-box" style="display: none; margin-top: 1rem;">
+        <a href="../design/Ebook-Guia-Engenheiro-DevSecOps-v2.pdf" class="btn" target="_blank" rel="noopener noreferrer">Abrir / Baixar E-book (PDF)</a>
+      </div>
+    </section>
+
+    <section class="card-ability">
+      <h3>Canais e Repositório do Projeto</h3>
+      <p>Acompanhe o código-fonte aberto, contribuições da equipe e atualizações do portal:</p>
+      <div class="social-links">
+        <a href="https://github.com/ingridrenatadev-bit/carreira-devsecOps" target="_blank" rel="noopener noreferrer">Repositório no GitHub</a>
+        <a href="materiais.html">Ver Laboratórios &amp; Certificações</a>
+        <a href="sobre.html">Conheça o Projeto</a>
+      </div>
+    </section>
+
+    <a href="../index.html" class="btn btn-secondary">Voltar para o Início</a>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Viva sua Profissão - Guia DevSecOps</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('lead-form');
+    const feedback = document.getElementById('form-feedback');
+    const downloadBox = document.getElementById('download-box');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const perfil = document.getElementById('perfil').value;
+      const consentimento = document.getElementById('consentimento').checked;
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      feedback.className = 'form-feedback';
+
+      if (nome.length < 3) {
+        feedback.textContent = 'Por favor, informe seu nome completo (mínimo 3 caracteres).';
+        feedback.classList.add('error');
+        return;
+      }
+
+      if (!emailRegex.test(email)) {
+        feedback.textContent = 'Por favor, informe um endereço de e-mail válido.';
+        feedback.classList.add('error');
+        return;
+      }
+
+      if (!perfil) {
+        feedback.textContent = 'Selecione o seu momento atual na tecnologia.';
+        feedback.classList.add('error');
+        return;
+      }
+
+      if (!consentimento) {
+        feedback.textContent = 'Marque a caixa de consentimento para liberar o material.';
+        feedback.classList.add('error');
+        return;
+      }
+
+      feedback.textContent = 'Cadastro confirmado, ' + nome + '! Seu acesso ao E-book Guia Engenheiro DevSecOps está liberado abaixo.';
+      feedback.classList.add('success');
+      downloadBox.style.display = 'block';
+      form.reset();
+    });
+  </script>
+</body>
+</html>
