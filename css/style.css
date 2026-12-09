@@ -81,6 +81,11 @@ p {
     margin-bottom: 1rem;
 }
 
+p a {
+    color: #c7e2d9;
+    text-decoration: none;
+}
+
 .card-ability {
     background-color: #1e293b;
     padding: 1.5rem;
